@@ -24,4 +24,8 @@ Hänge `?alle=1` an die Adresse, z. B. `https://NAME.github.io/unsere-14-tage/?a
 Im Ordner ein Terminal öffnen und `python3 -m http.server` starten, dann http://localhost:8000 öffnen.
 
 ## Nach Änderungen
-In `sw.js` die Zeile `const VERSION = 'v1';` hochzählen (`v2`, `v3` …), damit Handys sicher die neue Version laden.
+Die Versionsnummer an **drei Stellen** auf dieselbe neue Zahl setzen, damit Handys sicher die neue Version laden:
+- `sw.js`: `const VERSION = 'v7';`
+- `index.html`: `style.css?v=7` und `app.js?v=7`
+
+Nach dem Hochladen 1 bis 2 Minuten warten, dann die Seite neu laden.
