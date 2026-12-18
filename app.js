@@ -49,7 +49,7 @@ function offeneTage() {
 
 // YouTube-Link oder -ID in eine Einbettung umwandeln; .mp4-Dateien direkt abspielen
 function videoElement(quelle) {
-  if (!quelle) return el('div', { class: 'video leer' }, '🎬 Hier kommt bald dein Video hin');
+  if (!quelle) return el('div', { class: 'video leer' }, '🎬 Hier kommt bald ein Video hin');
   if (/\.(mp4|webm|mov)$/i.test(quelle)) {
     return el('div', { class: 'video' }, el('video', { src: quelle, controls: '', playsinline: '' }));
   }

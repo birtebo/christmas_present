@@ -83,3 +83,13 @@ button { font: inherit; cursor: pointer; }
 .video.hoch { aspect-ratio: 9 / 16; max-height: 75vh; width: auto; margin: 16px auto; background: #fff; }
 
 .tutorial { margin: 24px 0 0; font-size: 1.05rem; }
+
+/* Schritt-Video: randlos, gezoomt auf Füße und Zahlen */
+.video.schritt { display: block; width: calc(100% + 32px); margin: 16px -16px; padding: 0; border: 0;
+                 border-radius: 0; background: #fff; aspect-ratio: 864 / 1430; }
+.video.schritt video { inset: auto; width: 125%; height: auto; left: -15.6%; top: -19.5%; }
+.video.schritt::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+                        width: 72px; height: 72px; line-height: 72px; border-radius: 50%; font-size: 1.8rem;
+                        text-align: center; color: #fff; background: rgba(122, 31, 61, .8); }
+.video.schritt.laeuft::after { display: none; }
+@media (min-width: 520px) { .video.schritt { width: 400px; margin: 16px auto; border-radius: var(--radius); } }
