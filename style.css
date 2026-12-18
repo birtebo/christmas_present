@@ -1,0 +1,75 @@
+:root {
+  --bg: #fff7f2;
+  --karte: #ffffff;
+  --text: #2b1a20;
+  --leise: #7d6770;
+  --akzent: #7a1f3d;
+  --salsa: #e0443e;
+  --bachata: #8a3ffc;
+  --kochen: #e58b1a;
+  --koeln: #1f7a6d;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  -webkit-tap-highlight-color: transparent;
+}
+main { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { font-size: 1.8rem; margin: 8px 0 4px; color: var(--akzent); }
+h2 { font-size: 1.4rem; margin: 0 0 8px; }
+.leise { color: var(--leise); font-size: .95rem; }
+button { font: inherit; cursor: pointer; }
+.knopf {
+  background: var(--akzent); color: #fff; border: 0; border-radius: 999px;
+  padding: 14px 28px; font-weight: 600; font-size: 1.05rem;
+}
+.knopf.zweit { background: transparent; color: var(--akzent); border: 2px solid var(--akzent); }
+
+/* Startbildschirm */
+.intro { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 18px; }
+.intro .herz { font-size: 4rem; }
+.intro .widmung { font-size: 1.15rem; white-space: pre-line; }
+.intro .absender { font-style: italic; color: var(--leise); }
+.intro input { font: inherit; padding: 12px 16px; border-radius: 12px; border: 2px solid #e5d3d8; text-align: center; font-size: 1.1rem; }
+.fehler { color: var(--salsa); min-height: 1.5em; }
+
+/* Fortschritt */
+.fortschritt { background: #f0dfe4; border-radius: 999px; height: 10px; overflow: hidden; margin: 12px 0 4px; }
+.fortschritt > div { background: var(--akzent); height: 100%; transition: width .4s; }
+
+/* Raster der Tage */
+.raster { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+@media (min-width: 520px) { .raster { grid-template-columns: repeat(3, 1fr); } }
+.tag {
+  background: var(--karte); border: 0; border-radius: var(--radius); padding: 14px; text-align: left;
+  box-shadow: 0 2px 10px rgba(122,31,61,.08); display: flex; flex-direction: column; gap: 6px; min-height: 120px;
+  border-top: 5px solid var(--farbe, var(--akzent)); color: var(--text);
+}
+.tag .nr { font-size: .8rem; font-weight: 700; color: var(--farbe); text-transform: uppercase; letter-spacing: .04em; }
+.tag .name { font-weight: 600; line-height: 1.25; }
+.tag .status { margin-top: auto; font-size: .85rem; color: var(--leise); }
+.tag.zu { opacity: .55; cursor: default; }
+.tag.zu .name { filter: blur(4px); }
+.tag.erledigt .status { color: var(--koeln); font-weight: 600; }
+.tag.heute { outline: 3px solid var(--farbe); }
+
+.salsa { --farbe: var(--salsa); }
+.bachata { --farbe: var(--bachata); }
+.kochen { --farbe: var(--kochen); }
+.koeln { --farbe: var(--koeln); }
+
+/* Detailansicht */
+.zurueck { background: none; border: 0; color: var(--akzent); font-weight: 600; padding: 8px 0; font-size: 1rem; }
+.etikett { display: inline-block; background: var(--farbe); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; margin: 16px 0; }
+.video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video.leer { background: repeating-linear-gradient(45deg, #f3e6ea, #f3e6ea 12px, #fbf1f4 12px, #fbf1f4 24px); display: flex; align-items: center; justify-content: center; color: var(--leise); text-align: center; padding: 20px; }
+.schritte { background: var(--karte); border-radius: var(--radius); padding: 16px 16px 16px 40px; box-shadow: 0 2px 10px rgba(122,31,61,.06); }
+.schritte li { margin: 6px 0; }
+.aktionen { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; align-items: stretch; }
