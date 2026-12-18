@@ -55,7 +55,7 @@ function videoElement(quelle) {
   }
   const m = quelle.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   const id = m ? m[1] : quelle.trim();
-  return el('div', { class: 'video hoch' }, el('video', { src: quelle, controls: '', playsinline: '', preload: 'metadata' }));
+return el('div', { class: 'video' }, el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + id, allowfullscreen: '', title: 'YouTube-Video' }));
 }
 
 // "datei" oder ["datei1", "datei2"] -> immer eine Liste

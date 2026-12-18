@@ -1,6 +1,6 @@
 // Service Worker: hält die App offline verfügbar.
 // Nach Änderungen an Dateien die Versionsnummer erhöhen, damit Handys die neue Version laden.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const DATEIEN = ['./', 'index.html', 'style.css', 'app.js', 'content.json', 'manifest.json',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
