@@ -47,11 +47,23 @@ function offeneTage() {
   return Math.max(0, Math.min(daten.tage.length, diff + 1));
 }
 
+// Eigenes Schritt-Video: zugeschnitten auf Füße und Zahlen, Antippen = Start/Pause
+function schrittVideo(quelle) {
+  const video = el('video', { src: quelle + '#t=0.1', playsinline: '', loop: '', preload: 'metadata' });
+  const rahmen = el('button', {
+    class: 'video schritt', 'aria-label': 'Schritt-Video starten oder pausieren',
+    onclick: () => { if (video.paused) video.play().catch(() => {}); else video.pause(); }
+  }, video);
+  video.addEventListener('play', () => rahmen.classList.add('laeuft'));
+  video.addEventListener('pause', () => rahmen.classList.remove('laeuft'));
+  return rahmen;
+}
+
 // YouTube-Link oder -ID in eine Einbettung umwandeln; .mp4-Dateien direkt abspielen
 function videoElement(quelle) {
   if (!quelle) return el('div', { class: 'video leer' }, '🎬 Hier kommt bald ein Video hin');
   if (/\.(mp4|webm|mov)$/i.test(quelle)) {
-    return el('div', { class: 'video' }, el('video', { src: quelle, controls: '', playsinline: '' }));
+    return schrittVideo(quelle);
   }
   const m = quelle.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   const id = m ? m[1] : quelle.trim();
