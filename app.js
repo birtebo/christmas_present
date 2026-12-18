@@ -55,12 +55,11 @@ function videoElement(quelle) {
   }
   const m = quelle.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
   const id = m ? m[1] : quelle.trim();
-  return el('div', { class: 'video' }, el('iframe', {
-    src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1`,
-    title: 'Video', allow: 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',
-    allowfullscreen: ''
-  }));
+  return el('div', { class: 'video hoch' }, el('video', { src: quelle, controls: '', playsinline: '', preload: 'metadata' }));
 }
+
+// "datei" oder ["datei1", "datei2"] -> immer eine Liste
+const alsListe = x => x ? [].concat(x) : [];
 
 // ---------- Ansichten ----------
 function zeigeIntro() {
@@ -139,8 +138,12 @@ function zeigeTag(nr) {
     el('button', { class: 'zurueck', onclick: () => { location.hash = '#uebersicht'; } }, '‹ Alle Tage'),
     el('div', {}, el('span', { class: 'etikett' }, `${k.emoji} ${k.name} · Tag ${t.tag}`)),
     el('h2', {}, t.titel),
+    alsListe(t.bild).map(src =>
+      el('div', { class: 'abfolge' }, el('img', { src, alt: 'Schrittfolge: ' + t.titel }))),
+    alsListe(t.video).map(src => videoElement(src)),
+    t.youtube ? el('h3', { class: 'tutorial' }, 'Tutorial auf YouTube') : null,
+    t.youtube ? videoElement(t.youtube) : null,
     el('p', {}, t.text),
-    (t.kategorie === 'salsa' || t.kategorie === 'bachata' || t.video) ? videoElement(t.video) : null,
     t.schritte?.length ? el('ol', { class: 'schritte' }, t.schritte.map(s => el('li', {}, s))) : null,
     el('div', { class: 'aktionen' },
       el('button', {

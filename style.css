@@ -73,3 +73,13 @@ button { font: inherit; cursor: pointer; }
 .schritte { background: var(--karte); border-radius: var(--radius); padding: 16px 16px 16px 40px; box-shadow: 0 2px 10px rgba(122,31,61,.06); }
 .schritte li { margin: 6px 0; }
 .aktionen { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; align-items: stretch; }
+
+/* Schrittbild: feste Höhe, seitlich wischbar */
+.abfolge { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff;
+           border-radius: var(--radius); margin: 16px 0; padding: 8px 0; }
+.abfolge img { display: block; height: 200px; width: auto; max-width: none; }
+
+/* eigenes Video im Hochformat */
+.video.hoch { aspect-ratio: 9 / 16; max-height: 75vh; width: auto; margin: 16px auto; background: #fff; }
+
+.tutorial { margin: 24px 0 0; font-size: 1.05rem; }
